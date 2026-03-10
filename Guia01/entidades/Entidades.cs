@@ -11,7 +11,22 @@ namespace Guia01.entidades
 
     }
 
-    
+    public class Cliente
+    {
+        public int Id { get; set; }
+        public string Nombre { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+    }
+
+    public class Pedido
+    {
+        public int Id { get; set; }
+        public DateTime Fecha { get; set; }
+        public decimal Total { get; set; }
+        public int ClienteId { get; set; } // Relación
+    }
+
+
     public class Categoria
     {
         public int Id { get; set; }
@@ -62,6 +77,8 @@ namespace Guia01.entidades
 
         public DbSet<Categoria> Categorias { get; set; }
         public DbSet<Producto> Productos { get; set; }
+        public DbSet<Cliente> Clientes { get; set; }
+        public DbSet<Pedido> Pedidos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
